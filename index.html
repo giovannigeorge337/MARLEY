@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Gift For You ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Cormorant Garamond (display) + Jost (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-heart">
+      <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+        <path class="heart-path" d="M50 85 C50 85 5 55 5 30 C5 15 17 5 30 5 C40 5 48 11 50 18 C52 11 60 5 70 5 C83 5 95 15 95 30 C95 55 50 85 50 85Z"/>
+      </svg>
+    </div>
+    <p class="loader-text">Preparing your gift…</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FLOATING MUSIC PLAYER (fixed)
+  ═══════════════════════════════════════════ -->
+  <div id="music-player" class="music-player hidden">
+    <button id="music-toggle" class="music-btn" title="Play / Pause music">
+      <span class="music-icon play-icon">♪</span>
+      <span class="music-icon pause-icon" style="display:none">❚❚</span>
+    </button>
+    <div class="music-label">Our Song</div>
+    <!-- Replace src with your audio file path -->
+    <audio id="bg-audio" loop>
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       1. HERO / LANDING PAGE
+  ═══════════════════════════════════════════ -->
+  <section id="hero" class="hero-section">
+    <!-- Particle canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Floating hearts layer -->
+    <div id="floating-hearts" class="floating-hearts"></div>
+
+    <div class="hero-content fade-group">
+      <p class="hero-pre">— A Special Gift For You —</p>
+      <h1 class="hero-title">
+        With All My<br /><em>Heart &amp; Soul</em>
+      </h1>
+      <div class="hero-divider">❤</div>
+      <p class="hero-sub">Every moment with you is a treasure I'll hold forever.</p>
+      <button id="open-gift-btn" class="cta-button">Open Your Gift</button>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-hint">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       2. MEMORY GALLERY
+  ═══════════════════════════════════════════ -->
+  <section id="gallery" class="section gallery-section reveal">
+    <div class="section-header">
+      <p class="section-eyebrow">Chapter One</p>
+      <h2 class="section-title">Our Memories</h2>
+      <p class="section-sub">Each photo tells a story only we understand.</p>
+    </div>
+
+    <div class="carousel-wrapper">
+      <div class="carousel" id="carousel">
+        <!-- Slides – replace src with real photo paths or URLs -->
+        <div class="slide active">
+          <div class="slide-inner">
+            <div class="slide-img-wrap">
+              <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?w=800&q=80" alt="Memory 1" loading="lazy" />
+            </div>
+            <div class="slide-caption glass-card">
+              <h3>The Day We Met</h3>
+              <p>A single glance that changed everything forever.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="slide-inner">
+            <div class="slide-img-wrap">
+              <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&q=80" alt="Memory 2" loading="lazy" />
+            </div>
+            <div class="slide-caption glass-card">
+              <h3>Our First Adventure</h3>
+              <p>Hand in hand, the world felt like ours alone.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="slide-inner">
+            <div class="slide-img-wrap">
+              <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80" alt="Memory 3" loading="lazy" />
+            </div>
+            <div class="slide-caption glass-card">
+              <h3>Quiet Evenings</h3>
+              <p>In your arms, the loudest world falls silent.</p>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="slide-inner">
+            <div class="slide-img-wrap">
+              <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=800&q=80" alt="Memory 4" loading="lazy" />
+            </div>
+            <div class="slide-caption glass-card">
+              <h3>Every Sunrise Together</h3>
+              <p>Each morning I wake up grateful you're my person.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <button class="carousel-btn prev" id="prev-btn" aria-label="Previous">&#8592;</button>
+      <button class="carousel-btn next" id="next-btn" aria-label="Next">&#8594;</button>
+
+      <!-- Dots -->
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       3. LOVE LETTER
+  ═══════════════════════════════════════════ -->
+  <section id="letter" class="section letter-section reveal">
+    <div class="section-header">
+      <p class="section-eyebrow">Chapter Two</p>
+      <h2 class="section-title">A Letter From My Heart</h2>
+    </div>
+
+    <div class="letter-card glass-card glow-card">
+      <div class="letter-top">
+        <span class="letter-salutation">My Dearest Love,</span>
+      </div>
+      <div class="letter-body">
+        <!-- Typewriter target -->
+        <p id="typewriter-text" class="typewriter-text"></p>
+        <span id="typewriter-cursor" class="cursor">|</span>
+      </div>
+      <div class="letter-bottom">
+        <span class="letter-sign">Forever Yours,<br /><em>Your Person ❤️</em></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       4. REASONS I LOVE YOU
+  ═══════════════════════════════════════════ -->
+  <section id="reasons" class="section reasons-section reveal">
+    <div class="section-header">
+      <p class="section-eyebrow">Chapter Three</p>
+      <h2 class="section-title">Reasons I Love You</h2>
+      <p class="section-sub">Tap each card to reveal the reason.</p>
+    </div>
+
+    <div class="reasons-grid" id="reasons-grid">
+      <!-- Cards generated by JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       5. TIMELINE
+  ═══════════════════════════════════════════ -->
+  <section id="timeline" class="section timeline-section reveal">
+    <div class="section-header">
+      <p class="section-eyebrow">Chapter Four</p>
+      <h2 class="section-title">Our Story</h2>
+      <p class="section-sub">The milestones that made us, us.</p>
+    </div>
+
+    <div class="timeline" id="timeline-list">
+      <!-- Items generated by JS -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       6. FINAL SURPRISE
+  ═══════════════════════════════════════════ -->
+  <section id="finale" class="section finale-section reveal">
+    <div class="finale-trigger" id="finale-trigger">
+      <button class="cta-button finale-btn" id="reveal-finale">✨ Open Final Surprise</button>
+    </div>
+
+    <!-- Full-screen finale overlay -->
+    <div id="finale-overlay" class="finale-overlay hidden">
+      <canvas id="heart-canvas"></canvas>
+      <div class="finale-content">
+        <div class="finale-hearts-burst" id="finale-hearts-burst"></div>
+        <p class="finale-pre">With all the love in the universe…</p>
+        <h2 class="finale-title">Happy Birthday<br /><em>My Love</em> ❤️</h2>
+        <p class="finale-msg">Today and every day, I choose you. I celebrate you. I adore you. Thank you for being the greatest gift in my life.</p>
+        <button class="cta-button" id="close-finale">Close ✕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Made with ❤️ just for you &nbsp;·&nbsp; <em>Always &amp; Forever</em></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
